@@ -68,7 +68,7 @@ const Footer = () => {
                 size="icon"
                 asChild
               >
-                <a href="mailto:animesh.giri2000@gmail.com" aria-label="Email">
+                <a href="mailto:animesh.giri03@gmail.com" aria-label="Email">
                   <Mail className="h-5 w-5" />
                 </a>
               </Button>
