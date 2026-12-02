@@ -19,7 +19,7 @@ const Contact = () => {
     // For static site, open email client
     const subject = encodeURIComponent(`Portfolio Contact from ${formData.name}`);
     const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`);
-    window.location.href = `mailto:animesh.giri2000@gmail.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:animesh.giri03@gmail.com?subject=${subject}&body=${body}`;
     
     toast({
       title: "Opening email client...",
@@ -97,11 +97,11 @@ const Contact = () => {
                 <h3 className="font-semibold text-lg mb-4">Contact Information</h3>
                 <div className="space-y-4">
                   <a
-                    href="mailto:animesh.giri2000@gmail.com"
+                    href="mailto:animesh.giri03@gmail.com"
                     className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors"
                   >
                     <Mail className="h-5 w-5 text-blue-500" />
-                    <span>animesh.giri2000@gmail.com</span>
+                    <span>animesh.giri03@gmail.com</span>
                   </a>
                   <a
                     href="https://www.linkedin.com/in/animesh-giri"
