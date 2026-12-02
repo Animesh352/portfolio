@@ -203,7 +203,7 @@ const Hero = () => {
               size="icon"
               asChild
             >
-              <a href="mailto:animesh.giri2000@gmail.com" aria-label="Email">
+              <a href="mailto:animesh.giri03@gmail.com" aria-label="Email">
                 <Mail className="h-6 w-6" />
               </a>
             </Button>
