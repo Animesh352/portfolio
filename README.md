@@ -1,10 +1,6 @@
 # portfolio
 
-Source for my personal portfolio site: a single-page React app with sections for about, skills, projects, experience and contact.
-
-Built from this repo and deployed to GitHub Pages: https://animesh352.github.io/portfolio/
-
-My main site is [animeshgiri.com](https://animeshgiri.com).
+Source for my personal site, [animeshgiri.com](https://animeshgiri.com): a single-page React app with projects, experience, skills and contact sections.
 
 ## Stack
 
@@ -19,13 +15,13 @@ My main site is [animeshgiri.com](https://animeshgiri.com).
 frontend/
 ├── public/                 static files and profile photo
 └── src/
-    ├── components/         Header, Hero, About, Skills, Projects, Experience, Contact, Footer
+    ├── components/         Header, Hero, Projects, Experience, Skills, Contact, Footer
     ├── components/ui/      shadcn/ui primitives
     ├── contexts/           light and dark theme
-    └── data/projectsData.js  project cards shown on the site
+    └── data/               project cards (projectsData.js) and contact links (links.js)
 ```
 
-Project cards are driven by `frontend/src/data/projectsData.js`, so adding or editing a project does not touch the components.
+Project cards come from `frontend/src/data/projectsData.js`, so adding or editing a project does not touch the components. The numbers on each card should match that project's README.
 
 ## Run locally
 
@@ -44,4 +40,4 @@ cd frontend
 yarn deploy
 ```
 
-This builds the site and publishes `build/` to the `gh-pages` branch. See `frontend/DEPLOYMENT.md` for first-time setup.
+This builds the site (without source maps) and publishes `build/` to the `gh-pages` branch, which serves animeshgiri.com through `public/CNAME`. See `frontend/DEPLOYMENT.md` for first-time setup.
