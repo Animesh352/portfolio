@@ -11,9 +11,9 @@ const items = [
 const Contact = () => (
   <section id="contact" className="section-padding bg-gradient-to-br from-blue-600 to-violet-700 text-white">
     <div className="max-w-3xl mx-auto text-center">
-      <h2 className="section-title">Let's talk</h2>
+      <h2 className="section-title">Let's talk!</h2>
       <p className="text-lg text-white/85 mb-10">
-        I'm looking for data scientist, ML engineer and AI engineer roles. Email is the best way to reach me.
+        Hiring for a data scientist, ML engineer or AI engineer role? I'd love to hear about it! I'm happiest implementing next-gen tech, from multi-agent LLM workflows and fine-tuned models to production ML, and turning it into working systems. Email is the best way to reach me.
       </p>
       <ul className="flex flex-col sm:flex-row sm:flex-wrap justify-center gap-4">
         {items.map(({ id, icon: Icon, label, href, external }) => (

@@ -35,7 +35,8 @@ const ProjectCard = ({ project }) => {
   const Icon = icons[project.icon] || Sparkles;
   return (
     <Card className="group overflow-hidden flex flex-col hover:shadow-xl transition-shadow duration-300">
-      <div className={`relative min-h-[11rem] overflow-hidden bg-gradient-to-br ${project.accent} p-6 text-white flex flex-col justify-between`}>
+      <div className="relative isolate min-h-[11rem] overflow-hidden p-6 text-white flex flex-col justify-between">
+        <span className={`card-tint absolute inset-0 -z-10 bg-gradient-to-br ${project.accent}`} aria-hidden="true" />
         <Icon
           className="absolute -right-6 -bottom-6 h-40 w-40 opacity-15 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6"
           aria-hidden="true"
@@ -86,8 +87,12 @@ const ProjectCard = ({ project }) => {
           </ul>
         </div>
 
-        <Button variant="outline" className="w-full" asChild>
+        <Button
+          className="gh-btn w-full relative isolate overflow-hidden bg-transparent hover:bg-transparent text-foreground font-semibold border border-border shadow-sm hover:shadow-md hover:-translate-y-1 transition-all"
+          asChild
+        >
           <a href={project.github} target="_blank" rel="noopener noreferrer">
+            <span className={`gh-fill absolute inset-0 -z-10 bg-gradient-to-br ${project.accent}`} aria-hidden="true" />
             <Github className="mr-2 h-4 w-4" />
             View on GitHub
           </a>

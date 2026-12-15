@@ -6,7 +6,7 @@ import { Button } from './ui/button';
 const navItems = [
   { label: 'Focus', href: '#focus' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Experience', href: '#experience' },
+  { label: 'Timeline', href: '#education' },
   { label: 'Skills', href: '#skills' },
   { label: 'Contact', href: '#contact' },
 ];

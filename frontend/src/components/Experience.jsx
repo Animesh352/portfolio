@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 const roles = [
   {
@@ -64,45 +64,73 @@ const education = [
   { id: 'mu', degree: 'B.E. Electronics and Telecommunication', school: 'University of Mumbai', dates: '2018 - 2022' },
 ];
 
-const Experience = () => (
-  <section id="experience" className="section-padding">
-    <div className="max-w-4xl mx-auto">
-      <p className="eyebrow">Where I have worked</p>
-      <h2 className="section-title mb-10">Experience</h2>
-      <ol className="relative border-l border-border ml-2 space-y-10">
-        {roles.map((r) => (
-          <li key={r.id} className="pl-6 relative">
-            <span className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-primary" aria-hidden="true" />
-            <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-              <h3 className="text-lg font-semibold">{r.title}</h3>
-              <span className="text-sm text-muted-foreground font-mono">{r.dates}</span>
-            </div>
-            <p className="text-muted-foreground">
-              {r.org} <span className="text-muted-foreground/70">· {r.place}</span>
-            </p>
-            <ul className="mt-3 space-y-1.5 list-disc pl-5 text-sm leading-relaxed">
-              {r.points.map((p) => (
-                <li key={p}>{p}</li>
-              ))}
-            </ul>
-          </li>
-        ))}
-      </ol>
+const timeline = [
+  { id: 'mu', kind: 'edu', year: '2018', name: 'B.E. Electronics', org: 'University of Mumbai', edu: 'mu' },
+  { id: 'indium', kind: 'work', year: '2021', name: 'Junior Data Scientist', org: 'Indium', role: 'indium' },
+  { id: 'neu', kind: 'edu', year: '2022', name: 'M.S. Information Systems', org: 'Northeastern University', edu: 'neu' },
+  { id: 'tides', kind: 'work', year: '2024', name: 'R&D Intern', org: 'Tides Medical', role: 'tides-medical' },
+  { id: 'hai', kind: 'work', year: '2025', name: 'AI Engineer', org: 'Humanitarians AI', role: 'humanitarians-ai' },
+  { id: 'bwh', kind: 'work', year: '2025', name: 'Research Assistant II', org: "Brigham and Women's", role: 'bwh' },
+  { id: 'planet', kind: 'work', year: '2026', name: 'Data Scientist', org: 'PLANET.TECH', role: 'planet-tech' },
+];
 
-      <h3 className="text-lg font-semibold mt-14 mb-4">Education</h3>
-      <ul className="space-y-3">
-        {education.map((e) => (
-          <li key={e.id} className="flex flex-col sm:flex-row sm:justify-between gap-1">
-            <span>
-              <span className="font-medium">{e.degree}</span>
-              <span className="text-muted-foreground">, {e.school}</span>
-            </span>
-            <span className="text-sm text-muted-foreground font-mono">{e.dates}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-);
+const colors = { edu: '139 92 246', work: '59 130 246' };
+
+const Experience = () => {
+  const [active, setActive] = useState(timeline.length - 1);
+  const item = timeline[active];
+  const job = item.role ? roles.find((r) => r.id === item.role) : null;
+  const school = item.edu ? education.find((e) => e.id === item.edu) : null;
+
+  return (
+    <section id="education" className="section-padding">
+      <div className="max-w-6xl mx-auto">
+        <p className="eyebrow">Timeline</p>
+        <h2 className="section-title">Education and experience</h2>
+        <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground mb-10">
+          <span className="inline-flex items-center gap-2">
+            <span className="tl-key" style={{ '--tl-rgb': colors.edu }} />
+            Education
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span className="tl-key" style={{ '--tl-rgb': colors.work }} />
+            Work
+          </span>
+          <span className="text-muted-foreground/70">Select a point for details</span>
+        </div>
+
+        <div className="tl-scroll">
+          <ol className="tl-track" style={{ '--tl-i': active, '--tl-n': timeline.length }}>
+            {timeline.map((t, i) => (
+              <li key={t.id} className="tl-item">
+                <button
+                  type="button"
+                  className="tl-btn"
+                  onClick={() => setActive(i)}
+                  aria-pressed={active === i}
+                  style={{ '--tl-rgb': colors[t.kind] }}
+                >
+                  <span className="tl-year">{t.year}</span>
+                  <span className="tl-dot" aria-hidden="true" />
+                  <span className="tl-name">{t.name}</span>
+                  <span className="tl-org">{t.org}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div key={item.id} className="rounded-xl border bg-card p-6 mt-8 animate-in fade-in-0 duration-300" aria-live="polite">
+          <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+            <h3 className="text-lg font-semibold">{job ? job.title : school.degree}</h3>
+            <span className="text-sm text-muted-foreground font-mono">{job ? job.dates : school.dates}</span>
+          </div>
+          <p className="text-muted-foreground">{job ? `${job.org} · ${job.place}` : school.school}</p>
+          {job && <p className="mt-3 text-sm leading-relaxed">{job.points[0]}</p>}
+        </div>
+      </div>
+    </section>
+  );
+};
 
 export default Experience;

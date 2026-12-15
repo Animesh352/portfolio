@@ -62,15 +62,21 @@ const Hero = () => (
       </div>
 
       <div className="order-1 md:order-2 flex justify-center">
-        <div className="rounded-full p-1 bg-gradient-to-br from-sky-500 via-violet-500 to-fuchsia-500 shadow-xl shadow-violet-500/20">
-        <img
-          src={`${process.env.PUBLIC_URL}/profile.jpg`}
-          alt="Animesh Giri"
-          width="288"
-          height="288"
-          fetchpriority="high"
-          className="w-40 h-40 sm:w-56 sm:h-56 lg:w-72 lg:h-72 rounded-full object-cover border-4 border-background"
-        />
+        <div className="relative">
+          <div className="rounded-full p-1 bg-gradient-to-br from-sky-500 via-violet-500 to-fuchsia-500 shadow-xl shadow-violet-500/20">
+          <img
+            src={`${process.env.PUBLIC_URL}/profile.jpg`}
+            alt="Animesh Giri"
+            width="288"
+            height="288"
+            fetchpriority="high"
+            className="w-40 h-40 sm:w-56 sm:h-56 lg:w-72 lg:h-72 rounded-full object-cover border-4 border-background"
+          />
+          </div>
+          <p className="hero-badge">
+            <span className="hero-badge-dot" aria-hidden="true" />
+            Data Scientist at PLANET.TECH
+          </p>
         </div>
       </div>
     </div>
