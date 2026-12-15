@@ -76,7 +76,7 @@ export const projects = [
       'LoRA fine-tune of Flan-T5 base that pulls (drug, adverse effect) pairs out of medical case-report sentences.',
     tech: ['Python', 'PyTorch', 'Hugging Face', 'PEFT', 'Flan-T5'],
     highlights: [
-      'Trains 2.67% of the parameters into a 26 MB adapter, on 4 CPU cores with no GPU',
+      'A 26 MB LoRA adapter on Flan-T5 base raised exact pair F1 from 0.22 to 0.66',
       'Tested on 2,010 sentences from 297 abstracts kept out of training (95% CI 0.626 to 0.697)',
       'Detection precision rose from 0.64 to 0.85 after training on all negative sentences',
       'Error analysis found some false alarms are likely missing labels in the corpus',
