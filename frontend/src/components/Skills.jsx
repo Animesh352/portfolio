@@ -16,11 +16,8 @@ const Skills = () => (
       <p className="eyebrow !text-sky-400">Toolkit</p>
       <h2 className="section-title mb-10">Skills</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {groups.map(({ id, icon: Icon, title, items }, i) => (
-          <div
-            key={id}
-            className={`rounded-xl border p-6 ${i === 0 ? 'border-sky-400/50 bg-sky-400/10' : 'border-white/10 bg-white/5'}`}
-          >
+        {groups.map(({ id, icon: Icon, title, items }) => (
+          <div key={id} className="rounded-xl border border-white/10 bg-white/5 p-6">
             <h3 className="flex items-center gap-2 font-semibold mb-4">
               <Icon className="h-5 w-5 text-sky-400" aria-hidden="true" />
               {title}
