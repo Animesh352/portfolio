@@ -1,131 +1,95 @@
-// Project data - separated for maintainability
-export const projectsData = [
+// Project cards shown on the site. Numbers here should match each repo's README.
+
+export const featuredProjects = [
   {
-    id: 'supply-chain',
-    title: 'Supply Chain Forecasting & Inventory Optimization',
-    description: 'Production-style Python analytics system for demand forecasting, inventory optimization, and risk simulation using the M5 dataset.',
-    image: 'https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwzfHxzdXBwbHklMjBjaGFpbiUyMGRhc2hib2FyZHxlbnwwfHx8fDE3NzczOTY1Njh8MA&ixlib=rb-4.1.0&q=85',
-    tags: ['Forecasting', 'Data Engineering', 'Decision Support'],
-    tech: ['Python', 'XGBoost', 'FastAPI', 'Streamlit', 'Docker', 'Evidently', 'Monte Carlo'],
-    highlights: [
-      'Built ETL-style pipeline for multi-table retail demand data',
-      'Engineered lag, rolling, calendar, and price features',
-      'Trained XGBoost model with MAE, RMSE, and RMSSE validation',
-      'Added safety stock, reorder point, EOQ, and Monte Carlo risk simulation',
-      'Delivered API and dashboard interfaces'
+    id: 'flaky-test-triage',
+    title: 'Flaky Test Triage',
+    summary:
+      'Predicts whether a failing Java test is flaky, so a coding agent can rerun it before spending time on a fix. Models are tracked and registered in MLflow and served to agents through an MCP server.',
+    results: [
+      { value: '22,179', label: 'tests from 23 open-source Java projects (FlakeFlagger data)' },
+      { value: '~half', label: 'of wasted fixes avoided on unseen projects, with about a quarter of the reruns' },
     ],
-    github: 'https://github.com/Animesh352/Supply-Chain-Demand-Forecasting',
-    category: ['Forecasting', 'Data Engineering']
+    notes: [
+      'Fix-attempt simulation compares always fix, always rerun, model-gated rerun and an oracle',
+      'Leave-project-out evaluation, plus a second dataset (IDoFT) where the models do only slightly better than chance',
+    ],
+    tech: ['Python', 'scikit-learn', 'MLflow', 'MCP', 'Docker', 'GitHub Actions'],
+    github: 'https://github.com/Animesh352/flaky-test-triage',
   },
   {
-    id: 'infant-mri',
-    title: 'Infant MRI ML Suite',
-    description: 'Modular clinical AI project for infant brain MRI analysis, age prediction, benchmark evaluation, and biomarker reporting.',
-    image: 'https://images.unsplash.com/photo-1758691463165-ca9b5bc2b28a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwxfHxtZWRpY2FsJTIwYnJhaW4lMjBNUkl8ZW58MHx8fHwxNzc3Mzk2NTc0fDA&ixlib=rb-4.1.0&q=85',
-    tags: ['Healthcare AI', 'Medical Imaging', 'Deep Learning'],
-    tech: ['Python', 'PyTorch', 'TensorFlow', 'Streamlit', 'Medical Imaging', 'YAML'],
-    highlights: [
-      'Supports dataset validation, training, evaluation, and reporting workflows',
-      'Includes configurable experiments for age prediction and model benchmarking',
-      'Provides Streamlit UI for data, training, reports, benchmark results, and QA',
-      'Designed for reproducible medical ML experimentation'
+    id: 'wearable-anomaly-service',
+    title: 'Wearable Anomaly Service',
+    summary:
+      "Watches a person's overnight resting heart rate from a smartwatch and flags nights that look unusual for that person. Trained and evaluated on the public Stanford COVID-19 Wearables data and served as a FastAPI app in Docker with drift checks.",
+    results: [
+      { value: '35 of 64', label: 'COVID-19 cases caught at about one false alert every two months (chance rate 0.37)' },
+      { value: '5', label: 'detectors compared at the same false alert rate, and the simple rule held up' },
     ],
-    github: 'https://github.com/Animesh352/Infant_mri',
-    category: ['Healthcare AI']
+    notes: [
+      'Every score uses only earlier nights, with a unit test that checks for leakage',
+      'PSI and KS drift checks, Prometheus metrics and a Grafana dashboard through Docker Compose',
+    ],
+    tech: ['Python', 'FastAPI', 'Docker', 'SQLite', 'Prometheus', 'Grafana'],
+    github: 'https://github.com/Animesh352/wearable-anomaly-service',
   },
   {
-    id: 'bookbot',
-    title: 'BookBot',
-    description: 'Book recommendation and conversational discovery project using NLP and semantic search concepts.',
-    image: 'https://images.unsplash.com/photo-1568667256549-094345857637?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzV8MHwxfHNlYXJjaHwyfHxib29rJTIwbGlicmFyeXxlbnwwfHx8fDE3NzczOTY1Nzh8MA&ixlib=rb-4.1.0&q=85',
-    tags: ['NLP/LLM', 'Recommendation Systems'],
-    tech: ['Python', 'NLP', 'Embeddings', 'Recommendation Systems'],
-    highlights: [
-      'Demonstrates applied NLP and recommendation workflow',
-      'Useful for showing semantic search and user-facing AI interaction design'
+    id: 'ade-lora',
+    title: 'Adverse Drug Event Extraction with LoRA',
+    summary:
+      'LoRA fine-tuning of Flan-T5 base to pull (drug, adverse effect) pairs out of medical case-report sentences, with prompting baselines, a document-disjoint test set and an error analysis.',
+    results: [
+      { value: '0.220 to 0.660', label: 'exact pair F1 on held-out abstracts, best prompting baseline vs. LoRA' },
+      { value: '2.67%', label: 'of parameters trained, on 4 CPU cores with no GPU' },
     ],
-    github: 'https://github.com/Animesh352/BookBot',
-    category: ['NLP/LLM']
-  },
-  {
-    id: 'document-classification',
-    title: 'Intelligent Document Classification',
-    description: 'Machine learning pipeline for automated document classification using text preprocessing and classification models.',
-    image: 'https://images.unsplash.com/photo-1552833093-0522172fff1f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA4Mzl8MHwxfHNlYXJjaHwxfHxkb2N1bWVudCUyMHByb2Nlc3Npbmd8ZW58MHx8fHwxNzc3Mzk2NTg0fDA&ixlib=rb-4.1.0&q=85',
-    tags: ['NLP/LLM', 'Classification', 'Document AI'],
-    tech: ['Python', 'Scikit-learn', 'NLP', 'Classification'],
-    highlights: [
-      'Demonstrates document intelligence, text processing, and model evaluation'
+    notes: [
+      '95% bootstrap intervals on 2,010 test sentences from 297 held-out abstracts',
+      'Hand audit of false alarms, some of which look like missing labels in the corpus',
     ],
-    github: 'https://github.com/Animesh352/Intelligent-Document-Classification',
-    category: ['NLP/LLM', 'Data Engineering']
+    tech: ['Python', 'PyTorch', 'Hugging Face', 'PEFT', 'Flan-T5'],
+    github: 'https://github.com/Animesh352/ade-lora',
   },
+];
+
+export const otherProjects = [
   {
     id: 'streamdesk-ai',
     title: 'StreamDesk AI',
-    description: 'Real-time incident triage platform that routes support tickets through Kafka, runs OpenAI-powered triage, and surfaces results in a live dashboard.',
-    image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85',
-    tags: ['NLP/LLM', 'ML Systems', 'Agents'],
-    tech: ['Python', 'FastAPI', 'Kafka', 'Redpanda', 'OpenAI', 'Docker', 'SQLite'],
-    highlights: [
-      'Event-driven architecture: FastAPI producer publishes to Redpanda, worker consumes and triages',
-      'OpenAI worker generates priority, routing, summary, recommended action, and customer response',
-      'Fallback logic handles API failures without dropping tickets',
-      'Full stack Docker Compose deployment -- one command to run locally',
-      'Live dashboard with filter by priority and GenAI provider'
-    ],
+    summary:
+      'Event-driven support ticket triage. A FastAPI producer publishes to Redpanda, a worker runs LLM triage with a fallback when the API fails, and results show up in a live dashboard.',
+    tech: ['FastAPI', 'Kafka', 'OpenAI', 'Docker'],
     github: 'https://github.com/Animesh352/streamdesk-ai',
-    category: ['NLP/LLM', 'ML Systems']
   },
   {
     id: 'llm-agent-bench',
     title: 'LLM Agent Bench',
-    description: 'Multi-agent LLM orchestration and benchmarking toolkit for evaluating whether planner-solver-reviewer workflows improve over single-model calls.',
-    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85',
-    tags: ['NLP/LLM', 'ML Systems', 'Agents'],
-    tech: ['Python', 'LangGraph', 'FastAPI', 'PostgreSQL', 'MLflow', 'OpenAI', 'Anthropic'],
-    highlights: [
-      'Planner-solver-reviewer workflow with explicit handoff tags and shared context blackboard',
-      'Provider abstraction for local, OpenAI, and Anthropic models',
-      'Benchmark runner over JSONL task sets with exact, numeric, and keyword scoring',
-      'FastAPI endpoint, Postgres persistence, and MLflow experiment tracking',
-      'Local demo runs without API keys'
-    ],
+    summary:
+      'Tests whether a planner, solver and reviewer workflow beats a single model call, with a provider layer for local, OpenAI and Anthropic models and MLflow tracking.',
+    tech: ['LangGraph', 'FastAPI', 'PostgreSQL', 'MLflow'],
     github: 'https://github.com/Animesh352/llm-agent-bench',
-    category: ['NLP/LLM']
-  },
-  {
-    id: 'stroke-prediction',
-    title: 'Stroke Risk Prediction',
-    description: 'Clinical ML pipeline comparing four classifiers on structured EHR-style features for stroke risk prediction, testing whether SMOTE helps on imbalanced data.',
-    image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85',
-    tags: ['Healthcare AI', 'Clinical ML'],
-    tech: ['Python', 'Scikit-learn', 'XGBoost', 'Keras', 'SMOTE'],
-    highlights: [
-      'Compared Logistic Regression, XGBoost, Naive Bayes, and Neural Network on 5,110 patient records',
-      'Applied SMOTE to training split only to prevent data leakage into test set',
-      'XGBoost, Logistic Regression and Naive Bayes reach ROC-AUC 0.75 to 0.82 from predicted probabilities; SMOTE lowered it',
-      'Showed accuracy is misleading on 4.2% positive-rate data: without resampling, XGBoost and Logistic Regression predict no strokes at the default threshold'
-    ],
-    github: 'https://github.com/Animesh352/StrokePredictionML',
-    category: ['Healthcare AI']
   },
   {
     id: 'lung-subtype-explorer',
     title: 'Lung Cancer Subtype Explorer',
-    description: 'FastAPI service over TCGA RNA-seq data for LUAD/LUSC lung cancer subtype classification, differential expression analysis, and SHAP-ranked gene browser.',
-    image: 'https://images.unsplash.com/photo-1530210124550-912dc1381cb8?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85',
-    tags: ['Healthcare AI', 'Genomics', 'Bioinformatics'],
-    tech: ['Python', 'FastAPI', 'XGBoost', 'R', 'limma', 'SHAP', 'PostgreSQL'],
-    highlights: [
-      'XGBoost and logistic regression classifiers trained on limma differential expression genes',
-      'Limma-based differential expression pipeline in R for LUAD vs LUSC contrast',
-      'SHAP-ranked gene importance browser for model interpretability',
-      'REST API with PostgreSQL backend over TCGA LUAD/LUSC cohort'
-    ],
+    summary:
+      'FastAPI service over TCGA RNA-seq data for LUAD vs. LUSC classification, with a limma differential expression pipeline in R and a SHAP-ranked gene browser.',
+    tech: ['XGBoost', 'R', 'SHAP', 'PostgreSQL'],
     github: 'https://github.com/Animesh352/lung-subtype-explorer',
-    category: ['Healthcare AI']
-  }
+  },
+  {
+    id: 'supply-chain',
+    title: 'Supply Chain Demand Forecasting',
+    summary:
+      'Demand forecasting on the M5 retail data with lag, rolling, calendar and price features, then safety stock, reorder points and Monte Carlo risk simulation behind an API and a dashboard.',
+    tech: ['XGBoost', 'FastAPI', 'Streamlit', 'Evidently'],
+    github: 'https://github.com/Animesh352/Supply-Chain-Demand-Forecasting',
+  },
+  {
+    id: 'infant-mri',
+    title: 'Infant MRI ML Suite',
+    summary:
+      'Configurable experiments for infant brain MRI age prediction and model benchmarking, with dataset validation and a Streamlit UI for training runs and reports.',
+    tech: ['PyTorch', 'TensorFlow', 'Streamlit'],
+    github: 'https://github.com/Animesh352/Infant_mri',
+  },
 ];
-
-export const filters = ['All', 'Healthcare AI', 'NLP/LLM', 'Forecasting', 'Data Engineering'];
