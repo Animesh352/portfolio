@@ -18,8 +18,8 @@ const Hero = () => (
           anomaly detection.
         </p>
         <p className="mt-4 text-muted-foreground max-w-2xl">
-          I'm a Data Scientist at PLANET.TECH. Before that, I was a Research Assistant in data science and AI at
-          Brigham and Women's Hospital.
+          I'm a Data Scientist at PLANET.TECH. Before that, I was a Research Assistant at Brigham and
+          Women's Hospital.
         </p>
         <ul className="mt-6 flex flex-wrap gap-2" aria-label="Focus areas">
           {['LLM fine-tuning', 'Agents and MCP', 'MLOps', 'Forecasting', 'Anomaly detection'].map((c) => (
