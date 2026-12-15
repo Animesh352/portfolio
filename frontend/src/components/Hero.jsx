@@ -1,5 +1,5 @@
 import React from 'react';
-import { Github, Linkedin, Mail, FileText, MapPin } from 'lucide-react';
+import { Github, Linkedin, Mail, MapPin } from 'lucide-react';
 import { Button } from './ui/button';
 import { links } from '../data/links';
 
@@ -38,10 +38,7 @@ const Hero = () => (
             <a href="#projects">See projects</a>
           </Button>
           <Button asChild size="lg" variant="outline">
-            <a href={links.resume} target="_blank" rel="noopener noreferrer">
-              <FileText className="mr-2 h-4 w-4" />
-              Resume
-            </a>
+            <a href="#contact">Get in touch</a>
           </Button>
         </div>
 

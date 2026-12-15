@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { Moon, Sun, Menu, X } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 import { Button } from './ui/button';
-import { links } from '../data/links';
 
 const navItems = [
   { label: 'Focus', href: '#focus' },
@@ -50,14 +49,6 @@ const Header = () => {
               {item.label}
             </a>
           ))}
-          <a
-            href={links.resume}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-3 py-2 text-sm text-muted-foreground hover:text-foreground rounded-md transition-colors"
-          >
-            Resume
-          </a>
           {themeButton}
         </nav>
 
@@ -77,12 +68,11 @@ const Header = () => {
 
       {open && (
         <nav className="md:hidden px-6 pb-4" aria-label="Main">
-          {[...navItems, { label: 'Resume', href: links.resume, external: true }].map((item) => (
+          {navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
-              {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
               className="block py-2.5 text-base text-muted-foreground hover:text-foreground"
             >
               {item.label}
