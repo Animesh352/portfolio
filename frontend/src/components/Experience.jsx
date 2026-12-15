@@ -8,7 +8,7 @@ const roles = [
     place: 'Remote (Austin, TX)',
     dates: 'Mar 2026 - Present',
     points: [
-      'Own most of the data side of an animal health monitoring product used by ranchers and vets.',
+      'Own most of the data work behind the company\'s monitoring product.',
       'Build data cleaning pipelines, classification and anomaly detection models, baseline monitoring and user segmentation.',
     ],
   },
@@ -65,9 +65,10 @@ const education = [
 ];
 
 const Experience = () => (
-  <section id="experience" className="section-padding bg-accent/30">
+  <section id="experience" className="section-padding">
     <div className="max-w-4xl mx-auto">
-      <h2 className="section-title">Experience</h2>
+      <p className="eyebrow">Where I have worked</p>
+      <h2 className="section-title mb-10">Experience</h2>
       <ol className="relative border-l border-border ml-2 space-y-10">
         {roles.map((r) => (
           <li key={r.id} className="pl-6 relative">
