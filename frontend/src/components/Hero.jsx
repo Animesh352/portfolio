@@ -4,19 +4,30 @@ import { Button } from './ui/button';
 import { links } from '../data/links';
 
 const Hero = () => (
-  <section id="top" className="pt-28 pb-16 sm:pt-36 sm:pb-24 px-6">
+  <section id="top" className="relative isolate overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24 px-6">
+    <div className="bg-grid absolute inset-0 -z-10" aria-hidden="true" />
+    <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-violet-500/20 blur-3xl -z-10" aria-hidden="true" />
+    <div className="absolute top-40 -left-24 h-80 w-80 rounded-full bg-sky-500/20 blur-3xl -z-10" aria-hidden="true" />
     <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-[1fr_auto] gap-10 md:gap-16 items-center">
       <div className="order-2 md:order-1">
-        <p className="text-sm font-mono text-primary mb-4">Data Scientist · ML Engineer</p>
+        <p className="eyebrow mb-4">Data Scientist · ML Engineer · AI Engineer</p>
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight">Animesh Giri</h1>
         <p className="mt-6 text-lg sm:text-xl text-muted-foreground leading-relaxed max-w-2xl">
-          I build and evaluate machine learning systems, from clinical signal processing and wearables to
-          fine-tuned language models and tools for coding agents. I care about clean evaluation: held-out data,
-          fair baselines and numbers I can defend.
+          I build machine learning and AI systems end to end: data pipelines, models, APIs and the monitoring
+          that keeps them working. My projects cover LLM fine-tuning and agents, MLOps, forecasting and
+          anomaly detection.
         </p>
         <p className="mt-4 text-muted-foreground max-w-2xl">
-          Currently a Data Scientist at PLANET.TECH. Before that, research at Brigham and Women's Hospital.
+          I'm a Data Scientist at PLANET.TECH. Before that, I was a Research Assistant in data science and AI at
+          Brigham and Women's Hospital.
         </p>
+        <ul className="mt-6 flex flex-wrap gap-2" aria-label="Focus areas">
+          {['LLM fine-tuning', 'Agents and MCP', 'MLOps', 'Forecasting', 'Anomaly detection'].map((c) => (
+            <li key={c} className="text-xs font-mono px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary">
+              {c}
+            </li>
+          ))}
+        </ul>
         <p className="mt-4 text-sm text-muted-foreground flex items-center gap-1.5">
           <MapPin className="h-4 w-4" aria-hidden="true" />
           Boston, MA
@@ -54,14 +65,16 @@ const Hero = () => (
       </div>
 
       <div className="order-1 md:order-2 flex justify-center">
+        <div className="rounded-full p-1 bg-gradient-to-br from-sky-500 via-violet-500 to-fuchsia-500 shadow-xl shadow-violet-500/20">
         <img
           src={`${process.env.PUBLIC_URL}/profile.jpg`}
           alt="Animesh Giri"
           width="288"
           height="288"
           fetchpriority="high"
-          className="w-40 h-40 sm:w-56 sm:h-56 lg:w-72 lg:h-72 rounded-full object-cover border shadow-sm"
+          className="w-40 h-40 sm:w-56 sm:h-56 lg:w-72 lg:h-72 rounded-full object-cover border-4 border-background"
         />
+        </div>
       </div>
     </div>
   </section>

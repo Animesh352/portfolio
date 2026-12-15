@@ -1,25 +1,33 @@
 import React from 'react';
+import { Sparkles, Brain, Server, Database, Code2, Layers } from 'lucide-react';
 
 const groups = [
-  { id: 'languages', title: 'Languages and data', items: ['Python', 'SQL', 'R', 'MATLAB', 'PostgreSQL', 'SQLite'] },
-  { id: 'ml', title: 'Machine learning', items: ['scikit-learn', 'XGBoost', 'PyTorch', 'TensorFlow', 'SHAP', 'Time-series forecasting', 'Anomaly detection'] },
-  { id: 'llm', title: 'LLMs and NLP', items: ['Hugging Face', 'LoRA / PEFT', 'LangGraph', 'OpenAI and Anthropic APIs', 'MCP', 'Evaluation design'] },
-  { id: 'mlops', title: 'MLOps and serving', items: ['MLflow', 'FastAPI', 'Docker', 'GitHub Actions', 'Prometheus', 'Grafana', 'Kafka'] },
-  { id: 'data-eng', title: 'Data engineering', items: ['ETL pipelines', 'Airflow', 'Spark', 'dbt', 'Azure Data Factory', 'AWS (S3, Glue, Lambda)'] },
-  { id: 'domains', title: 'Domains', items: ['Clinical ML', 'Physiological signals', 'Wearables', 'Forecasting'] },
+  { id: 'llm', icon: Sparkles, title: 'LLMs and agents', items: ['LoRA / PEFT fine-tuning', 'Hugging Face', 'MCP servers', 'LangGraph', 'OpenAI and Anthropic APIs', 'LLM evaluation'] },
+  { id: 'ml', icon: Brain, title: 'Machine learning', items: ['PyTorch', 'TensorFlow', 'scikit-learn', 'XGBoost', 'SHAP', 'Time series forecasting', 'Anomaly detection'] },
+  { id: 'mlops', icon: Server, title: 'MLOps and serving', items: ['MLflow', 'FastAPI', 'Docker', 'GitHub Actions', 'Prometheus', 'Grafana', 'Kafka'] },
+  { id: 'data-eng', icon: Database, title: 'Data engineering', items: ['ETL pipelines', 'Airflow', 'Spark', 'dbt', 'Azure Data Factory', 'AWS (S3, Glue, Lambda)'] },
+  { id: 'languages', icon: Code2, title: 'Languages', items: ['Python', 'SQL', 'R', 'MATLAB', 'PostgreSQL', 'SQLite'] },
+  { id: 'domains', icon: Layers, title: 'Domains', items: ['Developer tools', 'Retail and supply chain', 'Wearables and sensors', 'Healthcare'] },
 ];
 
 const Skills = () => (
-  <section id="skills" className="section-padding">
+  <section id="skills" className="section-padding bg-slate-950 text-slate-100">
     <div className="max-w-6xl mx-auto">
-      <h2 className="section-title">Skills</h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">
-        {groups.map((g) => (
-          <div key={g.id}>
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-3">{g.title}</h3>
+      <p className="eyebrow !text-sky-400">Toolkit</p>
+      <h2 className="section-title mb-10">Skills</h2>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {groups.map(({ id, icon: Icon, title, items }, i) => (
+          <div
+            key={id}
+            className={`rounded-xl border p-6 ${i === 0 ? 'border-sky-400/50 bg-sky-400/10' : 'border-white/10 bg-white/5'}`}
+          >
+            <h3 className="flex items-center gap-2 font-semibold mb-4">
+              <Icon className="h-5 w-5 text-sky-400" aria-hidden="true" />
+              {title}
+            </h3>
             <ul className="flex flex-wrap gap-2">
-              {g.items.map((s) => (
-                <li key={s} className="px-3 py-1 rounded-full border text-sm">
+              {items.map((s) => (
+                <li key={s} className="px-3 py-1 rounded-full bg-white/10 text-sm">
                   {s}
                 </li>
               ))}

@@ -5,6 +5,7 @@ import { Button } from './ui/button';
 import { links } from '../data/links';
 
 const navItems = [
+  { label: 'Focus', href: '#focus' },
   { label: 'Projects', href: '#projects' },
   { label: 'Experience', href: '#experience' },
   { label: 'Skills', href: '#skills' },

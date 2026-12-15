@@ -9,10 +9,10 @@ const items = [
 ];
 
 const Contact = () => (
-  <section id="contact" className="section-padding bg-accent/30">
+  <section id="contact" className="section-padding bg-gradient-to-br from-blue-600 to-violet-700 text-white">
     <div className="max-w-3xl mx-auto text-center">
-      <h2 className="section-title">Contact</h2>
-      <p className="text-lg text-muted-foreground mb-10">
+      <h2 className="section-title">Let's talk</h2>
+      <p className="text-lg text-white/85 mb-10">
         I'm looking for data scientist, ML engineer and AI engineer roles. Email is the best way to reach me.
       </p>
       <ul className="flex flex-col sm:flex-row sm:flex-wrap justify-center gap-4">
@@ -21,9 +21,9 @@ const Contact = () => (
             <a
               href={href}
               {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              className="inline-flex items-center gap-2 rounded-lg border bg-card px-4 py-3 hover:border-primary/60 transition-colors"
+              className="inline-flex items-center gap-2 rounded-lg bg-white/10 border border-white/25 px-4 py-3 hover:bg-white/20 transition-colors"
             >
-              <Icon className="h-5 w-5 text-primary" aria-hidden="true" />
+              <Icon className="h-5 w-5" aria-hidden="true" />
               <span>{label}</span>
             </a>
           </li>
