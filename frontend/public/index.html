@@ -2,21 +2,68 @@
 <html lang="en" class="dark">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <title>Animesh Giri | Data Scientist and ML Engineer</title>
     <meta
       name="description"
-      content="Animesh Giri - Data Scientist | AI Engineer | Clinical ML & LLM Systems. Portfolio showcasing machine learning, healthcare AI, and data engineering projects."
+      content="Animesh Giri is a data scientist and ML engineer in Boston. Projects in clinical ML, wearables, LLM fine-tuning and MLOps, with code on GitHub."
     />
-    <meta name="keywords" content="Data Science, AI Engineer, Machine Learning, Healthcare AI, LLM, Clinical ML, Boston" />
     <meta name="author" content="Animesh Giri" />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <title>Animesh Giri | Data Scientist & AI Engineer</title>
+    <link rel="canonical" href="https://animeshgiri.com/" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#111827" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Animesh Giri | Data Scientist and ML Engineer" />
+    <meta
+      property="og:description"
+      content="Projects in clinical ML, wearables, LLM fine-tuning and MLOps, with code on GitHub."
+    />
+    <meta property="og:url" content="https://animeshgiri.com/" />
+    <meta property="og:image" content="https://animeshgiri.com/profile.jpg" />
+    <meta name="twitter:card" content="summary" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Animesh Giri",
+        "jobTitle": "Data Scientist",
+        "url": "https://animeshgiri.com/",
+        "address": { "@type": "PostalAddress", "addressLocality": "Boston", "addressRegion": "MA" },
+        "alumniOf": "Northeastern University",
+        "sameAs": ["https://github.com/Animesh352", "https://www.linkedin.com/in/animesh-giri"]
+      }
+    </script>
+
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light') document.documentElement.classList.replace('dark', 'light');
+      } catch (e) {}
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>
+      <main style="font-family: sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem">
+        <h1>Animesh Giri</h1>
+        <p>Data scientist and ML engineer in Boston.</p>
+        <p>
+          <a href="https://github.com/Animesh352">GitHub</a> ·
+          <a href="https://www.linkedin.com/in/animesh-giri">LinkedIn</a> ·
+          <a href="%PUBLIC_URL%/Animesh_Giri_Resume.pdf">Resume</a> ·
+          <a href="mailto:animesh.giri2000@gmail.com">Email</a>
+        </p>
+      </main>
+    </noscript>
     <div id="root"></div>
   </body>
 </html>
