@@ -65,14 +65,15 @@ const education = [
 ];
 
 const timeline = [
+  // Set hidden: true to leave an entry off the timeline without deleting it.
   { id: 'mu', kind: 'edu', year: '2018', name: 'B.E. Electronics', org: 'University of Mumbai', edu: 'mu' },
-  { id: 'indium', kind: 'work', year: '2021', name: 'Junior Data Scientist', org: 'Indium', role: 'indium' },
+  { id: 'indium', kind: 'work', year: '2021', name: 'Junior Data Scientist', org: 'Indium', role: 'indium', hidden: true },
   { id: 'neu', kind: 'edu', year: '2022', name: 'M.S. Information Systems', org: 'Northeastern University', edu: 'neu' },
   { id: 'tides', kind: 'work', year: '2024', name: 'R&D Intern', org: 'Tides Medical', role: 'tides-medical' },
   { id: 'hai', kind: 'work', year: '2025', name: 'AI Engineer', org: 'Humanitarians AI', role: 'humanitarians-ai' },
   { id: 'bwh', kind: 'work', year: '2025', name: 'Research Assistant II', org: "Brigham and Women's", role: 'bwh' },
   { id: 'planet', kind: 'work', year: '2026', name: 'Data Scientist', org: 'PLANET.TECH', role: 'planet-tech' },
-];
+].filter((t) => !t.hidden);
 
 const colors = { edu: '139 92 246', work: '59 130 246' };
 
