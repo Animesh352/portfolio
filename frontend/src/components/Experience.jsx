@@ -60,8 +60,34 @@ const roles = [
 ];
 
 const education = [
-  { id: 'neu', degree: 'M.S. Information Systems (Data Science focus)', school: 'Northeastern University, Boston', dates: '2022 - 2024' },
-  { id: 'mu', degree: 'B.E. Electronics and Telecommunication', school: 'University of Mumbai', dates: '2018 - 2022' },
+  {
+    id: 'neu',
+    degree: 'M.S. Information Systems (Data Science focus)',
+    school: 'Northeastern University, Boston',
+    dates: '2022 - 2024',
+    courses: [
+      'Application Engineering & Development',
+      'Data Science Engineering Methods & Tools',
+      'Data Management and Database Design',
+      'Advances in Data Science and Architecture',
+      'Prompt Engineering for Generative AI',
+    ],
+  },
+  {
+    id: 'mu',
+    degree: 'B.E. Electronics and Telecommunication',
+    school: 'University of Mumbai',
+    dates: '2018 - 2022',
+    courses: [
+      'Structured Programming Approach',
+      'OOP using Java',
+      'Data Compression & Encryption',
+      'Computer Communication Networks',
+      'Image Processing & Machine Vision',
+      'Database Management Systems',
+      'Big Data Analytics',
+    ],
+  },
 ];
 
 const timeline = [
@@ -128,6 +154,18 @@ const Experience = () => {
           </div>
           <p className="text-muted-foreground">{job ? `${job.org} · ${job.place}` : school.school}</p>
           {job && <p className="mt-3 text-sm leading-relaxed">{job.points[0]}</p>}
+          {school && school.courses && (
+            <div className="mt-4">
+              <p className="text-sm font-medium mb-2">Relevant coursework</p>
+              <ul className="flex flex-wrap gap-2">
+                {school.courses.map((c) => (
+                  <li key={c} className="px-3 py-1 rounded-full border bg-accent/40 text-sm">
+                    {c}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </div>
     </section>
