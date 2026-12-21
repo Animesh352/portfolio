@@ -6,7 +6,7 @@ const roles = [
     title: 'Data Scientist',
     org: 'PLANET.TECH',
     place: 'Remote (Austin, TX)',
-    dates: 'Mar 2026 - Present',
+    dates: 'Aug 2026 - Present',
     points: [
       'Own most of the data work behind the company\'s monitoring product.',
       'Build data cleaning pipelines, classification and anomaly detection models, baseline monitoring and user segmentation.',
